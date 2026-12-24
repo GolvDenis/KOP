@@ -1,9 +1,16 @@
-import { Controller } from 'react-hook-form'
+import { useDispatch, useSelector } from 'react-redux'
 import { STATUS_OPTIONS } from '../constants/launchFilters.js'
-import { useFilters } from '../hooks/useFilters.js'
+import { resetFilters, setFilter } from '../store/filtersSlice.js'
+import { selectFilters } from '../store/selectors.js'
 
 export default function FiltersForm({ agencyOptions, isRefreshing }) {
-  const { control, resetFilters } = useFilters()
+  const dispatch = useDispatch()
+  const filters = useSelector(selectFilters)
+
+  function handleChange(event) {
+    const { name, value } = event.target
+    dispatch(setFilter({ name, value }))
+  }
 
   return (
     <section className="card filters">
@@ -16,7 +23,7 @@ export default function FiltersForm({ agencyOptions, isRefreshing }) {
           <button
             type="button"
             className="btn btn--ghost"
-            onClick={resetFilters}
+            onClick={() => dispatch(resetFilters())}
           >
             Скинути
           </button>
@@ -29,72 +36,66 @@ export default function FiltersForm({ agencyOptions, isRefreshing }) {
       >
         <label className="field">
           <span className="field__label">Пошук</span>
-          <Controller
+          <input
             name="search"
-            control={control}
-            render={({ field }) => (
-              <input
-                {...field}
-                type="search"
-                placeholder="Назва місії, ракети, агенції"
-              />
-            )}
+            type="search"
+            placeholder="Назва місії, ракети, агенції"
+            value={filters.search}
+            onChange={handleChange}
           />
         </label>
 
         <label className="field">
           <span className="field__label">Агенція</span>
-          <Controller
+          <select
             name="agency"
-            control={control}
-            render={({ field }) => (
-              <select {...field}>
-                <option value="">Усі агенції</option>
+            value={filters.agency}
+            onChange={handleChange}
+          >
+            <option value="">Усі агенції</option>
 
-                {agencyOptions.map((agency) => (
-                  <option key={agency} value={agency}>
-                    {agency}
-                  </option>
-                ))}
-              </select>
-            )}
-          />
+            {agencyOptions.map((agency) => (
+              <option key={agency} value={agency}>
+                {agency}
+              </option>
+            ))}
+          </select>
         </label>
 
         <label className="field">
           <span className="field__label">Статус</span>
-          <Controller
+          <select
             name="status"
-            control={control}
-            render={({ field }) => (
-              <select {...field}>
-                <option value="">Усі статуси</option>
+            value={filters.status}
+            onChange={handleChange}
+          >
+            <option value="">Усі статуси</option>
 
-                {STATUS_OPTIONS.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            )}
-          />
+            {STATUS_OPTIONS.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
         </label>
 
         <label className="field">
           <span className="field__label">Дата від</span>
-          <Controller
+          <input
             name="dateFrom"
-            control={control}
-            render={({ field }) => <input {...field} type="date" />}
+            type="date"
+            value={filters.dateFrom}
+            onChange={handleChange}
           />
         </label>
 
         <label className="field">
           <span className="field__label">Дата до</span>
-          <Controller
+          <input
             name="dateTo"
-            control={control}
-            render={({ field }) => <input {...field} type="date" />}
+            type="date"
+            value={filters.dateTo}
+            onChange={handleChange}
           />
         </label>
       </form>

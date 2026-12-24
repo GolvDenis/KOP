@@ -1,14 +1,21 @@
+import { useMemo } from 'react'
+import { useSelector } from 'react-redux'
 import FiltersForm from '../components/FiltersForm.jsx'
 import KpiRow from '../components/KpiRow.jsx'
 import MissionsTable from '../components/MissionsTable.jsx'
 import QueryState from '../components/QueryState.jsx'
-import { useFilters } from '../hooks/useFilters.js'
+import AgencyChart from './AgencyChart.jsx'
+import { useDebounce } from '../hooks/useDebounce.js'
 import { useLaunches } from '../hooks/useLaunches.js'
 import { useSortedLaunches } from '../hooks/useSortedLaunches.js'
+import { selectFilters } from '../store/selectors.js'
 import { getNearestLaunch } from '../utils/launches.js'
 
 export default function Dashboard() {
-  const { filters } = useFilters()
+  const filters = useSelector(selectFilters)
+  const filtersKey = JSON.stringify(filters)
+  const debouncedKey = useDebounce(filtersKey, 400)
+  const queryFilters = useMemo(() => JSON.parse(debouncedKey), [debouncedKey])
 
   const {
     launches,
@@ -17,7 +24,7 @@ export default function Dashboard() {
     loading,
     error,
     retry,
-  } = useLaunches(filters)
+  } = useLaunches(queryFilters)
   const { sortedLaunches, sortKey, sortDirection, toggleSort } =
     useSortedLaunches(launches)
 
@@ -36,6 +43,12 @@ export default function Dashboard() {
       <KpiRow
         nearest={nearest}
         totalCount={totalCount}
+        isLoading={isInitialLoading}
+        hasError={Boolean(error)}
+      />
+
+      <AgencyChart
+        launches={launches}
         isLoading={isInitialLoading}
         hasError={Boolean(error)}
       />

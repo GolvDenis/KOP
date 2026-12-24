@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router'
 import ActiveFiltersIndicator from './ActiveFiltersIndicator.jsx'
+import FavoritesCounter from './FavoritesCounter.jsx'
 import ThemeToggle from './ThemeToggle.jsx'
 
 export default function AppLayout() {
@@ -12,6 +13,7 @@ export default function AppLayout() {
 
         <div className="header__actions">
           <ActiveFiltersIndicator />
+          <FavoritesCounter />
           <ThemeToggle />
         </div>
       </header>

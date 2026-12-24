@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router'
+import FavoriteToggle from '../components/FavoriteToggle.jsx'
 import QueryState from '../components/QueryState.jsx'
 import { getStatusTone } from '../constants/launchStatus.js'
 import { useLaunchDetails } from '../hooks/useLaunchDetails.js'
@@ -71,11 +72,14 @@ export default function LaunchDetailsPage() {
             <p className="details__date">{formatLaunchDate(launch.net)}</p>
           </div>
 
-          <span
-            className={`badge badge--${getStatusTone(launch.status)}`}
-          >
-            {launch.status}
-          </span>
+          <div className="details__actions">
+            <FavoriteToggle launchId={launch.id} withLabel />
+            <span
+              className={`badge badge--${getStatusTone(launch.status)}`}
+            >
+              {launch.status}
+            </span>
+          </div>
         </div>
 
         <p className="details__description">{launch.description}</p>

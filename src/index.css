@@ -134,10 +134,32 @@ button {
   border-radius: 12px;
 }
 
+.card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 .card__title {
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 1px;
+  color: var(--muted);
+}
+
+/* --- chart --- */
+
+.chart-card {
+  gap: 16px;
+}
+
+.chart-switch {
+  min-width: 260px;
+}
+
+.chart {
   color: var(--muted);
 }
 
@@ -342,6 +364,47 @@ button {
   outline: none;
 }
 
+.missions-table__row--favorite {
+  background: rgba(246, 200, 95, 0.06);
+}
+
+.missions-table .favorite-col {
+  width: 72px;
+  text-align: center;
+}
+
+.favorite-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 32px;
+  padding: 4px 8px;
+  font-size: 16px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.favorite-btn:hover {
+  border-color: #f6c85f;
+  color: #f6c85f;
+}
+
+.favorite-btn--active {
+  color: #f6c85f;
+  border-color: #f6c85f;
+  background: rgba(246, 200, 95, 0.1);
+}
+
+.favorite-btn--labeled {
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
 .mission-link {
   color: inherit;
   text-decoration: none;
@@ -458,6 +521,13 @@ button {
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
+  flex-wrap: wrap;
+}
+
+.details__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
