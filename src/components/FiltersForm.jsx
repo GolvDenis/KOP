@@ -1,12 +1,10 @@
 import { Controller } from 'react-hook-form'
 import { STATUS_OPTIONS } from '../constants/launchFilters.js'
+import { useFilters } from '../hooks/useFilters.js'
 
-export default function FiltersForm({
-  control,
-  agencyOptions,
-  onReset,
-  isRefreshing,
-}) {
+export default function FiltersForm({ agencyOptions, isRefreshing }) {
+  const { control, resetFilters } = useFilters()
+
   return (
     <section className="card filters">
       <div className="filters__head">
@@ -15,7 +13,11 @@ export default function FiltersForm({
         <div className="filters__actions">
           {isRefreshing && <span className="filters__status">Оновлення…</span>}
 
-          <button type="button" className="btn btn--ghost" onClick={onReset}>
+          <button
+            type="button"
+            className="btn btn--ghost"
+            onClick={resetFilters}
+          >
             Скинути
           </button>
         </div>

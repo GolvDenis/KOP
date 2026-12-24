@@ -1,3 +1,5 @@
+import { Link, useNavigate } from 'react-router'
+import { getStatusTone } from '../constants/launchStatus.js'
 import { formatLaunchDate } from '../utils/launches.js'
 
 const COLUMNS = [
@@ -8,16 +10,6 @@ const COLUMNS = [
   { key: 'status', label: 'Статус', sortable: false },
   { key: 'net', label: 'Дата (NET)', sortable: true },
 ]
-
-const STATUS_TONES = {
-  Go: 'go',
-  Success: 'success',
-  TBD: 'tbd',
-  Hold: 'hold',
-  Failure: 'failure',
-  'Partial Failure': 'partial',
-  'In Flight': 'flight',
-}
 
 function getAriaSort(columnKey, sortKey, sortDirection) {
   if (columnKey !== sortKey) return 'none'
@@ -31,6 +23,12 @@ export default function MissionsTable({
   sortDirection,
   onSort,
 }) {
+  const navigate = useNavigate()
+
+  function openDetails(launchId) {
+    navigate(`/launch/${launchId}`)
+  }
+
   return (
     <div className="table-wrap">
       <p className="table-meta">
@@ -69,14 +67,33 @@ export default function MissionsTable({
         </thead>
         <tbody>
           {launches.map((launch) => (
-            <tr key={launch.id}>
-              <td>{launch.name}</td>
+            <tr
+              key={launch.id}
+              className="missions-table__row"
+              tabIndex={0}
+              onClick={() => openDetails(launch.id)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault()
+                  openDetails(launch.id)
+                }
+              }}
+            >
+              <td>
+                <Link
+                  to={`/launch/${launch.id}`}
+                  className="mission-link"
+                  onClick={(event) => event.stopPropagation()}
+                >
+                  {launch.name}
+                </Link>
+              </td>
               <td>{launch.agency}</td>
               <td>{launch.rocket}</td>
               <td>{launch.pad}</td>
               <td>
                 <span
-                  className={`badge badge--${STATUS_TONES[launch.status] ?? 'default'}`}
+                  className={`badge badge--${getStatusTone(launch.status)}`}
                 >
                   {launch.status}
                 </span>
