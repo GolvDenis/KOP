@@ -1,7 +1,8 @@
-import { useFilters } from '../hooks/useFilters.js'
+import { useSelector } from 'react-redux'
+import { selectActiveFiltersCount } from '../store/selectors.js'
 
 export default function ActiveFiltersIndicator() {
-  const { activeCount } = useFilters()
+  const activeCount = useSelector(selectActiveFiltersCount)
 
   if (activeCount === 0) return null
 
