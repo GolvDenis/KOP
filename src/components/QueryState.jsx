@@ -3,7 +3,7 @@ export default function QueryState({ variant, message, onRetry }) {
     return (
       <div className="state" role="status">
         <span className="spinner" aria-hidden="true" />
-        <p>Завантаження місій…</p>
+        <p>{message ?? 'Завантаження місій…'}</p>
       </div>
     )
   }
