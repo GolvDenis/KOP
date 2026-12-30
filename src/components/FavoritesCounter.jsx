@@ -1,4 +1,5 @@
 import { useSelector } from 'react-redux'
+import Badge from './ui/atoms/Badge.jsx'
 import { selectFavoritesCount } from '../store/selectors.js'
 
 export default function FavoritesCounter() {
@@ -6,5 +7,5 @@ export default function FavoritesCounter() {
 
   if (count === 0) return null
 
-  return <span className="filters-badge">Обране: {count}</span>
+  return <Badge tone="warning" label={`Обране: ${count}`} />
 }

@@ -1,27 +1,22 @@
+import { ToggleButton, ToggleButtonGroup } from '@mui/material'
 import { CHART_TYPES } from '../constants/chartTypes.js'
 
 export default function ChartTypeSwitch({ value, onChange }) {
   return (
-    <div
-      className="segmented chart-switch"
-      role="group"
+    <ToggleButtonGroup
+      value={value}
+      exclusive
+      size="small"
       aria-label="Тип графіка"
+      onChange={(_, nextValue) => {
+        if (nextValue) onChange(nextValue)
+      }}
     >
-      {CHART_TYPES.map((option) => {
-        const isActive = option.value === value
-
-        return (
-          <button
-            key={option.value}
-            type="button"
-            className={`seg ${isActive ? 'seg--active' : ''}`}
-            aria-pressed={isActive}
-            onClick={() => onChange(option.value)}
-          >
-            {option.label}
-          </button>
-        )
-      })}
-    </div>
+      {CHART_TYPES.map((option) => (
+        <ToggleButton key={option.value} value={option.value}>
+          {option.label}
+        </ToggleButton>
+      ))}
+    </ToggleButtonGroup>
   )
 }

@@ -1,4 +1,5 @@
-import KpiCard from './KpiCard.jsx'
+import { Box } from '@mui/material'
+import KpiCard from './ui/molecules/KpiCard.jsx'
 import { formatLaunchDate, formatRelativeLaunch } from '../utils/launches.js'
 
 export default function KpiRow({
@@ -32,7 +33,13 @@ export default function KpiRow({
   }
 
   return (
-    <div className="kpi-row">
+    <Box
+      sx={{
+        display: 'grid',
+        gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' },
+        gap: 2.5,
+      }}
+    >
       <KpiCard
         title="Найближчий запуск"
         value={nearestValue}
@@ -43,6 +50,6 @@ export default function KpiRow({
         value={countValue}
         caption={countCaption}
       />
-    </div>
+    </Box>
   )
 }

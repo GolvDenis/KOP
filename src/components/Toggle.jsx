@@ -1,4 +1,6 @@
+import { ToggleButton, ToggleButtonGroup, Typography } from '@mui/material'
 import { useState } from 'react'
+import Card from './ui/atoms/Card.jsx'
 
 const KM_TO_MI = 0.621371
 
@@ -9,29 +11,24 @@ export default function Toggle({ altitudeKm = 408 }) {
   const value = isKm ? altitudeKm : (altitudeKm * KM_TO_MI).toFixed(1)
 
   return (
-    <section className="card">
-      <h3 className="card__title">Одиниці виміру</h3>
+    <Card component="section" title="Одиниці виміру">
+      <ToggleButtonGroup
+        value={unit}
+        exclusive
+        fullWidth
+        size="small"
+        aria-label="Одиниці виміру"
+        onChange={(_, nextUnit) => {
+          if (nextUnit) setUnit(nextUnit)
+        }}
+      >
+        <ToggleButton value="km">км</ToggleButton>
+        <ToggleButton value="mi">милі</ToggleButton>
+      </ToggleButtonGroup>
 
-      <div className="segmented">
-        <button
-          type="button"
-          className={`seg ${isKm ? 'seg--active' : ''}`}
-          onClick={() => setUnit('km')}
-        >
-          км
-        </button>
-        <button
-          type="button"
-          className={`seg ${isKm ? '' : 'seg--active'}`}
-          onClick={() => setUnit('mi')}
-        >
-          милі
-        </button>
-      </div>
-
-      <p className="toggle__value">
+      <Typography variant="body2" color="text.secondary">
         Висота орбіти МКС: {value} {isKm ? 'км' : 'милі'}
-      </p>
-    </section>
+      </Typography>
+    </Card>
   )
 }

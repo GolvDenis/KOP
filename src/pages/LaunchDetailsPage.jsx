@@ -1,18 +1,13 @@
+import { Box, Stack, Typography } from '@mui/material'
 import { Link, useParams } from 'react-router'
+import Button from '../components/ui/atoms/Button.jsx'
+import Card from '../components/ui/atoms/Card.jsx'
+import DetailRow from '../components/ui/molecules/DetailRow.jsx'
+import QueryState from '../components/ui/molecules/QueryState.jsx'
+import StatusBadge from '../components/ui/molecules/StatusBadge.jsx'
 import FavoriteToggle from '../components/FavoriteToggle.jsx'
-import QueryState from '../components/QueryState.jsx'
-import { getStatusTone } from '../constants/launchStatus.js'
 import { useLaunchDetails } from '../hooks/useLaunchDetails.js'
 import { formatLaunchDate } from '../utils/launches.js'
-
-function DetailRow({ label, value }) {
-  return (
-    <div className="detail-row">
-      <dt className="detail-row__label">{label}</dt>
-      <dd className="detail-row__value">{value || '—'}</dd>
-    </div>
-  )
-}
 
 export default function LaunchDetailsPage() {
   const { id } = useParams()
@@ -20,32 +15,40 @@ export default function LaunchDetailsPage() {
 
   if (notFound) {
     return (
-      <section className="card not-found">
-        <h2>Місію не знайдено</h2>
-        <p>Запуск із ідентифікатором «{id}» не існує.</p>
-        <Link to="/" className="btn btn--ghost link-btn">
-          ← Назад до списку
-        </Link>
-      </section>
+      <Card>
+        <Stack spacing={1.5} alignItems="flex-start">
+          <Typography variant="h5" component="h2">
+            Місію не знайдено
+          </Typography>
+          <Typography variant="body2" color="text.secondary">
+            Запуск із ідентифікатором «{id}» не існує.
+          </Typography>
+          <Button component={Link} to="/" variant="secondary" size="small">
+            ← Назад до списку
+          </Button>
+        </Stack>
+      </Card>
     )
   }
 
   if (loading && !launch) {
     return (
-      <section className="card">
+      <Card>
         <QueryState variant="loading" message="Завантаження місії…" />
-      </section>
+      </Card>
     )
   }
 
   if (error && !launch) {
     return (
-      <section className="card">
-        <QueryState variant="error" message={error} onRetry={retry} />
-        <Link to="/" className="btn btn--ghost link-btn">
-          ← Назад до списку
-        </Link>
-      </section>
+      <Card>
+        <Stack spacing={1.5} alignItems="flex-start">
+          <QueryState variant="error" message={error} onRetry={retry} />
+          <Button component={Link} to="/" variant="secondary" size="small">
+            ← Назад до списку
+          </Button>
+        </Stack>
+      </Card>
     )
   }
 
@@ -60,97 +63,131 @@ export default function LaunchDetailsPage() {
     launch.probability != null ? `${launch.probability}%` : '—'
 
   return (
-    <div className="details">
-      <Link to="/" className="btn btn--ghost link-btn back-link">
+    <Stack spacing={2.5}>
+      <Button
+        component={Link}
+        to="/"
+        variant="secondary"
+        size="small"
+        sx={{ alignSelf: 'flex-start' }}
+      >
         ← Назад до списку
-      </Link>
+      </Button>
 
-      <article className="card details__hero">
-        <div className="details__heading">
-          <div>
-            <h2 className="details__title">{launch.name}</h2>
-            <p className="details__date">{formatLaunchDate(launch.net)}</p>
-          </div>
+      <Card>
+        <Stack spacing={2}>
+          <Stack
+            direction="row"
+            justifyContent="space-between"
+            alignItems="flex-start"
+            spacing={2}
+            useFlexGap
+            flexWrap="wrap"
+          >
+            <Box>
+              <Typography variant="h4" component="h2">
+                {launch.name}
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                {formatLaunchDate(launch.net)}
+              </Typography>
+            </Box>
 
-          <div className="details__actions">
-            <FavoriteToggle launchId={launch.id} withLabel />
-            <span
-              className={`badge badge--${getStatusTone(launch.status)}`}
-            >
-              {launch.status}
-            </span>
-          </div>
-        </div>
+            <Stack direction="row" spacing={1.5} alignItems="center" useFlexGap flexWrap="wrap">
+              <FavoriteToggle launchId={launch.id} withLabel />
+              <StatusBadge status={launch.status} />
+            </Stack>
+          </Stack>
 
-        <p className="details__description">{launch.description}</p>
+          <Typography
+            variant="body1"
+            color="text.secondary"
+            sx={{ whiteSpace: 'pre-line', lineHeight: 1.6 }}
+          >
+            {launch.description}
+          </Typography>
 
-        {launch.imageUrl && (
-          <img
-            className="details__image"
-            src={launch.imageUrl}
-            alt={launch.name}
-          />
-        )}
-      </article>
+          {launch.imageUrl && (
+            <Box
+              component="img"
+              src={launch.imageUrl}
+              alt={launch.name}
+              sx={{
+                display: 'block',
+                width: '100%',
+                maxHeight: 360,
+                objectFit: 'cover',
+                borderRadius: 2,
+                border: 1,
+                borderColor: 'divider',
+              }}
+            />
+          )}
+        </Stack>
+      </Card>
 
-      <div className="details__grid">
-        <article className="card">
-          <h3 className="card__title">Ракета</h3>
-          <dl className="details__list">
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
+          gap: 2.5,
+        }}
+      >
+        <Card title="Ракета">
+          <Stack component="dl" spacing={0} sx={{ m: 0 }}>
             <DetailRow label="Конфігурація" value={launch.rocket} />
             <DetailRow label="Повна назва" value={launch.rocketFullName} />
             <DetailRow label="Сімейство" value={launch.rocketFamily} />
-          </dl>
-        </article>
+          </Stack>
+        </Card>
 
-        <article className="card">
-          <h3 className="card__title">Майданчик</h3>
-          <dl className="details__list">
+        <Card title="Майданчик">
+          <Stack component="dl" spacing={0} sx={{ m: 0 }}>
             <DetailRow label="Майданчик" value={launch.pad} />
             <DetailRow label="Локація" value={launch.padLocation} />
             <DetailRow label="Країна" value={launch.padCountry} />
-          </dl>
-        </article>
+          </Stack>
+        </Card>
 
-        <article className="card">
-          <h3 className="card__title">Статус</h3>
-          <dl className="details__list">
+        <Card title="Статус">
+          <Stack component="dl" spacing={0} sx={{ m: 0 }}>
             <DetailRow label="Статус" value={launch.statusName} />
             <DetailRow label="Код" value={launch.status} />
             <DetailRow label="Опис" value={launch.statusDescription} />
-          </dl>
-        </article>
+          </Stack>
+        </Card>
 
-        <article className="card">
-          <h3 className="card__title">Агенція</h3>
-          <dl className="details__list">
+        <Card title="Агенція">
+          <Stack component="dl" spacing={0} sx={{ m: 0 }}>
             <DetailRow label="Назва" value={launch.agency} />
             <DetailRow label="Тип" value={launch.agencyType} />
             <DetailRow label="Країна" value={launch.agencyCountry} />
-          </dl>
-        </article>
+          </Stack>
+        </Card>
 
-        <article className="card">
-          <h3 className="card__title">Місія</h3>
-          <dl className="details__list">
+        <Card title="Місія">
+          <Stack component="dl" spacing={0} sx={{ m: 0 }}>
             <DetailRow label="Тип місії" value={launch.missionType} />
             <DetailRow label="Орбіта" value={launch.orbit} />
             <DetailRow label="Вікно запуску" value={windowText} />
             <DetailRow label="Ймовірність" value={probabilityText} />
-          </dl>
-        </article>
-      </div>
+          </Stack>
+        </Card>
+      </Box>
 
       {launch.infoUrl && (
-        <a
+        <Button
+          component="a"
           href={launch.infoUrl}
           target="_blank"
           rel="noreferrer"
-          className="btn btn--ghost link-btn details__source"
+          variant="secondary"
+          size="small"
+          sx={{ alignSelf: 'flex-start' }}
         >
           Деталі на The Space Devs
-        </a>
+        </Button>
       )}
-    </div>
+    </Stack>
   )
 }
