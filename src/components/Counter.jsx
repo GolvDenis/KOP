@@ -1,38 +1,34 @@
+import { Stack, Typography } from '@mui/material'
 import { useState } from 'react'
+import Button from './ui/atoms/Button.jsx'
+import Card from './ui/atoms/Card.jsx'
 
 export default function Counter() {
   const [count, setCount] = useState(0)
 
   return (
-    <section className="card">
-      <h3 className="card__title">Обрані місії</h3>
-
-      <p className="counter__value">{count}</p>
-
-      <div className="counter__buttons">
-        <button
-          type="button"
-          className="btn btn--accent"
+    <Card component="section" title="Обрані місії">
+      <Typography variant="h3" component="p" sx={{ textAlign: 'center' }}>
+        {count}
+      </Typography>
+      <Stack direction="row" spacing={1} justifyContent="center" useFlexGap flexWrap="wrap">
+        <Button
+          aria-label="Зменшити"
           onClick={() => setCount((prev) => prev - 1)}
           disabled={count === 0}
         >
           −
-        </button>
-        <button
-          type="button"
-          className="btn btn--accent"
+        </Button>
+        <Button
+          aria-label="Збільшити"
           onClick={() => setCount((prev) => prev + 1)}
         >
           +
-        </button>
-        <button
-          type="button"
-          className="btn btn--ghost"
-          onClick={() => setCount(0)}
-        >
+        </Button>
+        <Button variant="secondary" onClick={() => setCount(0)}>
           Скинути
-        </button>
-      </div>
-    </section>
+        </Button>
+      </Stack>
+    </Card>
   )
 }

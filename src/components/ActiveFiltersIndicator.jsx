@@ -1,4 +1,5 @@
 import { useSelector } from 'react-redux'
+import Badge from './ui/atoms/Badge.jsx'
 import { selectActiveFiltersCount } from '../store/selectors.js'
 
 export default function ActiveFiltersIndicator() {
@@ -6,7 +7,5 @@ export default function ActiveFiltersIndicator() {
 
   if (activeCount === 0) return null
 
-  return (
-    <span className="filters-badge">Активних фільтрів: {activeCount}</span>
-  )
+  return <Badge tone="info" label={`Активних фільтрів: ${activeCount}`} />
 }

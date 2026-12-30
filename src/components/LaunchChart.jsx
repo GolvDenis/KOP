@@ -1,3 +1,5 @@
+import { useTheme } from '@mui/material/styles'
+import Typography from '@mui/material/Typography'
 import {
   Bar,
   BarChart,
@@ -11,16 +13,24 @@ import {
 } from 'recharts'
 
 const CHART_HEIGHT = 320
-const ACCENT_COLOR = '#4f8cff'
-const GRID_COLOR = 'rgba(139, 147, 173, 0.25)'
 
 function formatAgencyTick(value) {
   return value.length > 16 ? `${value.slice(0, 15)}…` : value
 }
 
 export default function LaunchChart({ data, type = 'bar' }) {
+  const theme = useTheme()
+
   if (data.length === 0) {
-    return <p className="state">Немає даних для графіка.</p>
+    return (
+      <Typography
+        variant="body2"
+        color="text.secondary"
+        sx={{ py: 3, textAlign: 'center' }}
+      >
+        Немає даних для графіка.
+      </Typography>
+    )
   }
 
   const commonProps = {
@@ -28,7 +38,10 @@ export default function LaunchChart({ data, type = 'bar' }) {
     margin: { top: 8, right: 16, bottom: 76, left: 0 },
   }
 
-  const axisTick = { fill: 'currentColor', fontSize: 12 }
+  const axisTick = {
+    fill: theme.palette.text.secondary,
+    fontSize: theme.typography.caption.fontSize,
+  }
 
   const xAxis = (
     <XAxis
@@ -44,57 +57,57 @@ export default function LaunchChart({ data, type = 'bar' }) {
 
   const yAxis = <YAxis allowDecimals={false} tick={axisTick} />
 
-  const grid = <CartesianGrid strokeDasharray="3 3" stroke={GRID_COLOR} />
+  const grid = (
+    <CartesianGrid strokeDasharray="3 3" stroke={theme.palette.divider} />
+  )
 
   const tooltip = (
     <Tooltip
       labelFormatter={(label) => label}
       formatter={(value) => [value, 'Запусків']}
       contentStyle={{
-        background: 'var(--card)',
-        border: '1px solid var(--border)',
-        borderRadius: 8,
-        color: 'var(--text)',
+        background: theme.palette.background.paper,
+        border: `1px solid ${theme.palette.divider}`,
+        borderRadius: theme.shape.borderRadius,
+        color: theme.palette.text.primary,
       }}
-      labelStyle={{ color: 'var(--text)' }}
-      itemStyle={{ color: 'var(--text)' }}
+      labelStyle={{ color: theme.palette.text.primary }}
+      itemStyle={{ color: theme.palette.text.primary }}
     />
   )
 
   return (
-    <div className="chart">
-      <ResponsiveContainer width="100%" height={CHART_HEIGHT}>
-        {type === 'line' ? (
-          <LineChart {...commonProps}>
-            {grid}
-            {xAxis}
-            {yAxis}
-            {tooltip}
-            <Line
-              type="monotone"
-              dataKey="count"
-              name="Запуски по агенціях"
-              stroke={ACCENT_COLOR}
-              strokeWidth={2}
-              dot={{ r: 4 }}
-              activeDot={{ r: 6 }}
-            />
-          </LineChart>
-        ) : (
-          <BarChart {...commonProps}>
-            {grid}
-            {xAxis}
-            {yAxis}
-            {tooltip}
-            <Bar
-              dataKey="count"
-              name="Запуски по агенціях"
-              fill={ACCENT_COLOR}
-              radius={[4, 4, 0, 0]}
-            />
-          </BarChart>
-        )}
-      </ResponsiveContainer>
-    </div>
+    <ResponsiveContainer width="100%" height={CHART_HEIGHT}>
+      {type === 'line' ? (
+        <LineChart {...commonProps}>
+          {grid}
+          {xAxis}
+          {yAxis}
+          {tooltip}
+          <Line
+            type="monotone"
+            dataKey="count"
+            name="Запуски по агенціях"
+            stroke={theme.palette.primary.main}
+            strokeWidth={2}
+            dot={{ r: 4 }}
+            activeDot={{ r: 6 }}
+          />
+        </LineChart>
+      ) : (
+        <BarChart {...commonProps}>
+          {grid}
+          {xAxis}
+          {yAxis}
+          {tooltip}
+          <Bar
+            dataKey="count"
+            name="Запуски по агенціях"
+            fill={theme.palette.primary.main}
+            radius={[4, 4, 0, 0]}
+          />
+        </BarChart>
+      )}
+    </ResponsiveContainer>
   )
 }

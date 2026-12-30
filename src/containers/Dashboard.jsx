@@ -1,17 +1,20 @@
 import { useMemo } from 'react'
-import { useSelector } from 'react-redux'
-import FiltersForm from '../components/FiltersForm.jsx'
+import { useDispatch, useSelector } from 'react-redux'
+import Card from '../components/ui/atoms/Card.jsx'
+import FiltersForm from '../components/ui/organisms/FiltersForm.jsx'
+import QueryState from '../components/ui/molecules/QueryState.jsx'
 import KpiRow from '../components/KpiRow.jsx'
-import MissionsTable from '../components/MissionsTable.jsx'
-import QueryState from '../components/QueryState.jsx'
+import MissionsTable from '../components/ui/organisms/MissionsTable.jsx'
 import AgencyChart from './AgencyChart.jsx'
 import { useDebounce } from '../hooks/useDebounce.js'
 import { useLaunches } from '../hooks/useLaunches.js'
 import { useSortedLaunches } from '../hooks/useSortedLaunches.js'
+import { resetFilters, setFilter } from '../store/filtersSlice.js'
 import { selectFilters } from '../store/selectors.js'
 import { getNearestLaunch } from '../utils/launches.js'
 
 export default function Dashboard() {
+  const dispatch = useDispatch()
   const filters = useSelector(selectFilters)
   const filtersKey = JSON.stringify(filters)
   const debouncedKey = useDebounce(filtersKey, 400)
@@ -36,8 +39,11 @@ export default function Dashboard() {
   return (
     <>
       <FiltersForm
+        filters={filters}
         agencyOptions={agencyOptions}
         isRefreshing={isRefreshing}
+        onChange={(name, value) => dispatch(setFilter({ name, value }))}
+        onReset={() => dispatch(resetFilters())}
       />
 
       <KpiRow
@@ -53,9 +59,7 @@ export default function Dashboard() {
         hasError={Boolean(error)}
       />
 
-      <section className="card">
-        <h3 className="card__title">Місії</h3>
-
+      <Card title="Місії">
         {isInitialLoading && <QueryState variant="loading" />}
 
         {!loading && error && (
@@ -73,7 +77,7 @@ export default function Dashboard() {
             onSort={toggleSort}
           />
         )}
-      </section>
+      </Card>
     </>
   )
 }
